@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Projets et labs', area: 'public', active: 'projects', desc: 'Labs documentés : pare-feu, VPN IPsec, WireGuard, ZTNA et SASE, avec recherche et filtres par thème.' }) %>
+<section class="wrap section section-first">
+  <p class="kicker mono">// labs</p>
+  <h1 class="h1-md">Projets et labs</h1>
+  <p class="intro">Chaque lab est monté en machine virtuelle, puis documenté : schéma, règles, journal et ce que j’ai corrigé.</p>
+
+  <div class="search" role="search">
+    <label class="search-field">
+      <span class="sr-only">Rechercher un projet</span>
+      <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input type="search" id="q" maxlength="80" placeholder="Rechercher un projet" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrer par thème">
+    <% ['Tous'].concat(categories).forEach(function (c) { %>
+      <button type="button" class="chip-btn" data-cat="<%= c %>" aria-pressed="<%= c === 'Tous' ? 'true' : 'false' %>"><%= c %></button>
+    <% }) %>
+  </div>
+
+  <p class="mono muted-sm results" id="results" role="status"><%= projects.length %> projet<%= projects.length > 1 ? 's' : '' %></p>
+
+  <% if (!projects.length) { %>
+    <div class="empty"><p class="mono accent">Aucun projet publié</p><p>Les premiers labs arrivent bientôt.</p></div>
+  <% } else { %>
+  <div class="grid-3" id="grid">
+    <% projects.forEach(function (p) { %>
+      <div class="project-item" data-cat="<%= p.category || 'Réseau' %>" data-text="<%= [p.title, p.summary, p.tags].join(' ').toLowerCase() %>">
+        <%- include('../partials/project-card', { p: p }) %>
+      </div>
+    <% }) %>
+  </div>
+  <div class="empty" id="none" hidden>
+    <p class="mono accent">Aucun projet trouvé</p>
+    <p>Essaie un autre mot-clé, ou reviens au filtre « Tous ».</p>
+  </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

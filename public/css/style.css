@@ -171,3 +171,11 @@ form.inline { display: inline; margin-left: .75rem; } button.link { border: 0; b
 .identity-place { margin: .15rem 0 .85rem; font-size: 1.25rem; font-weight: 600; }
 .hero-panel .topo { max-width: 22rem; margin: 1.25rem auto 0; }
 @media (max-width: 480px) { .hero-panel .identity { flex-direction: column; align-items: flex-start; } }
+
+/* ===== Version statique : filtres de la page Projets et page Contact ===== */
+button.chip-btn { background: transparent; font-family: var(--font-mono); cursor: pointer; }
+.chip-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.project-item { display: contents; } .project-item.is-hidden { display: none; }
+.contact-cards { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); max-width: 56rem; }
+.contact-card { display: flex; align-items: center; gap: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 1.25rem; color: var(--foreground); text-decoration: none; }
+.contact-card i { width: 1.6rem; color: var(--primary); font-size: 1.4rem; text-align: center; } .contact-card span { display: grid; word-break: break-all; }
