@@ -1,0 +1,11 @@
+# fichiers prives : ne jamais publier
+node_modules/
+.env
+data/
+uploads/*
+!uploads/.gitkeep
+public/cv.pdf
+public/img/photo.*
+*.tgz
+*.tar
+*.log

@@ -1,0 +1,11 @@
+<a class="project-card card-hover" href="/projets/<%= p.slug %>" aria-label="Voir le projet : <%= p.title %>">
+  <div class="project-cover">
+    <% if (p.image) { %><img src="/uploads/<%= p.image %>" alt="" loading="lazy"><% } else { %><%- topology(p.id, 'topo topo-card') %><% } %>
+  </div>
+  <div class="project-body">
+    <h3><%= p.title %></h3>
+    <p class="summary"><%= p.summary %></p>
+    <p class="mono muted-sm"><%= formatMonthYear(p.created_at) %></p>
+    <div class="chips"><% tagsOf(p).forEach(function (t) { %><span class="chip"><%= t %></span><% }) %></div>
+  </div>
+</a>

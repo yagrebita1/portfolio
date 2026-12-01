@@ -1,0 +1,8 @@
+<div class="cert-card card-hover">
+  <div class="cert-badge"><%= String(c.issuer || c.name).slice(0, 3).toUpperCase() %></div>
+  <div>
+    <h3><%= c.name %></h3>
+    <p class="mono muted-sm"><%= [c.issuer, c.obtained].filter(Boolean).join(' · ') %></p>
+    <% if (c.link) { %><a class="mono muted-sm" href="<%= c.link %>" rel="noopener noreferrer" target="_blank">Vérifier</a><% } %>
+  </div>
+</div>

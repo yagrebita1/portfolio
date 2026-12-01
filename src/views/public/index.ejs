@@ -1,0 +1,115 @@
+<%- include('../partials/header', { title: content.role, area: 'public', active: 'home', desc: content.pitch }) %>
+<section class="wrap hero">
+  <div>
+    <% if (content.availability) { %><p class="pill"><span class="pulse" aria-hidden="true"></span><%= content.availability %></p><% } %>
+    <p class="kicker mono">$ whoami</p>
+    <h1><%= site.name %></h1>
+    <p class="lead"><%= content.role %> · <%= content.school %></p>
+    <p><%= content.pitch %></p>
+    <div class="actions">
+      <a class="btn" href="/projets">Voir mes projets</a>
+      <a class="btn btn-secondary" href="/contact">Me contacter</a>
+      <% if (hasCv) { %><a class="btn btn-secondary" href="/static/cv.pdf" download>Télécharger mon CV</a><% } %>
+    </div>
+    <div class="chips chips-lg"><% ['Pare-feu', 'VPN IPsec', 'WireGuard', 'ZTNA'].forEach(function (s) { %><span class="chip"><%= s %></span><% }) %></div>
+  </div>
+  <%
+    var parts = site.name.split(' ').filter(Boolean);
+    var initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  %>
+  <div class="panel hero-panel">
+    <div class="identity">
+      <% if (content.photo) { %>
+        <img class="avatar" src="<%= content.photo %>" alt="Portrait de <%= site.name %>" width="112" height="112" fetchpriority="high">
+      <% } else { %>
+        <div class="avatar avatar-fallback" aria-hidden="true"><%= initials %></div>
+      <% } %>
+      <div class="identity-text">
+        <p class="kicker mono">// basé à Yaoundé</p>
+        <p class="identity-place">Cameroun</p>
+        <div class="chips"><% ['SUPPTIC', 'Systèmes', 'Réseaux', 'Sécurité'].forEach(function (c) { %><span class="chip"><%= c %></span><% }) %></div>
+      </div>
+    </div>
+    <%- topology(0, 'topo') %>
+  </div>
+</section>
+
+<%
+  var items = [];
+  if (stats.projects > 0) items.push({ n: stats.projects, l: stats.projects > 1 ? 'labs documentés' : 'lab documenté' });
+  if (stats.certs > 0) items.push({ n: stats.certs, l: stats.certs > 1 ? 'certifications' : 'certification' });
+  items.push({ n: 3, l: 'domaines : systèmes, réseaux, sécurité' });
+%>
+<section class="wrap stats-strip reveal" aria-label="Chiffres clés">
+  <% items.forEach(function (it) { %><div class="stat"><strong class="mono"><%= it.n %></strong><span><%= it.l %></span></div><% }) %>
+</section>
+
+<section class="wrap section reveal" id="a-propos">
+  <p class="kicker mono">// à propos</p>
+  <h2>Ma démarche</h2>
+  <div class="about-grid">
+    <div class="about-text"><% content.about.forEach(function (t) { %><p><%= t %></p><% }) %></div>
+    <aside class="looking">
+      <p class="kicker mono">// ce que je cherche</p>
+      <p><%= content.looking %></p>
+      <a class="btn btn-sm" href="/contact">Parlons-en</a>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap section reveal" id="competences">
+  <p class="kicker mono">// compétences</p>
+  <h2>Ce que je pratique en lab</h2>
+  <div class="skills-grid">
+    <% content.skills.forEach(function (g) { %>
+    <div class="skill-card card-hover">
+      <h3><%= g.title %></h3>
+      <p class="muted-sm"><%= g.note %></p>
+      <div class="chips"><% g.items.forEach(function (i) { %><span class="chip"><%= i %></span><% }) %></div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap section reveal" id="parcours">
+  <p class="kicker mono">// parcours</p>
+  <h2>Étapes</h2>
+  <ol class="timeline">
+    <% content.timeline.forEach(function (t) { %>
+    <li><span class="when mono"><%= t.period %></span><div><h3><%= t.title %></h3><p><%= t.text %></p></div></li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="wrap section reveal">
+  <p class="kicker mono">// labs</p>
+  <h2>Derniers projets</h2>
+  <% if (!projects.length) { %>
+    <div class="empty"><p class="mono accent">Aucun projet publié</p><p>Les premiers labs arrivent bientôt.</p></div>
+  <% } else { %>
+    <div class="grid-3"><% projects.forEach(function (p) { %><%- include('../partials/project-card', { p: p }) %><% }) %></div>
+    <p class="more"><a href="/projets">Voir tous les projets →</a></p>
+  <% } %>
+</section>
+
+<% if (certs.length) { %>
+<section class="wrap section reveal">
+  <p class="kicker mono">// badges</p>
+  <h2>Certifications</h2>
+  <div class="grid-3"><% certs.forEach(function (c) { %><%- include('../partials/cert-card', { c: c }) %><% }) %></div>
+</section>
+<% } %>
+
+<section class="wrap section reveal">
+  <div class="cta">
+    <div>
+      <h2>Un stage, une mission, une question ?</h2>
+      <p>Écris-moi, je réponds en général sous quelques jours.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/contact">M’écrire</a>
+      <a class="btn btn-secondary" href="mailto:<%= site.email %>"><%= site.email %></a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

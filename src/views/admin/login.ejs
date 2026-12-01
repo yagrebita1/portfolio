@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title: 'Connexion', area: 'admin' }) %>
+<h1>Connexion</h1>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="<%= base %>/login" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Nom d’utilisateur <input name="username" autocomplete="username" required></label>
+  <label>Mot de passe <input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="btn">Continuer</button>
+</form>
+<%- include('../partials/footer') %>

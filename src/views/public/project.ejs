@@ -1,0 +1,41 @@
+<%- include('../partials/header', { title: p.title, area: 'public', active: 'projects', desc: p.summary || p.title }) %>
+<article class="wrap section section-first">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="/projets">Projets</a><span aria-hidden="true">&gt;</span><span aria-current="page"><%= p.title %></span>
+  </nav>
+  <header class="article-head">
+    <p class="kicker mono">// étude de lab</p>
+    <h1 class="h1-md"><%= p.title %></h1>
+    <div class="meta">
+      <time class="mono muted-sm" datetime="<%= isoDate(p.created_at) %>"><%= formatMonthYear(p.created_at) %></time>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="chips"><span class="chip"><%= p.category || 'Réseau' %></span><% tagsOf(p).forEach(function (t) { %><span class="chip"><%= t %></span><% }) %></div>
+    </div>
+  </header>
+  <div class="cover panel">
+    <% if (p.image) { %><img src="/uploads/<%= p.image %>" alt="Schéma du projet <%= p.title %>"><% } else { %><%- topology(p.id, 'topo topo-cover') %><% } %>
+  </div>
+  <div class="article-grid">
+    <div class="prose">
+      <% if (p.summary) { %><p class="lead-sm"><%= p.summary %></p><% } %>
+      <%- article.html %>
+      <% if (learned) { %>
+      <aside class="learned" id="apprentissage">
+        <h2>Ce que j’ai appris</h2>
+        <p><%= learned %></p>
+      </aside>
+      <% } %>
+    </div>
+    <% if (article.toc.length) { %>
+    <aside class="toc" aria-label="Sommaire de l’article">
+      <p class="kicker mono">// sur cette page</p>
+      <nav><% article.toc.forEach(function (t) { %><a href="#<%= t.id %>"><%= t.label %></a><% }) %></nav>
+    </aside>
+    <% } %>
+  </div>
+  <div class="article-foot">
+    <a class="btn btn-secondary" href="/projets">← Retour aux projets</a>
+    <% if (next) { %><a class="btn" href="/projets/<%= next.slug %>">Projet suivant<span class="sr-only"> : <%= next.title %></span> →</a><% } %>
+  </div>
+</article>
+<%- include('../partials/footer') %>

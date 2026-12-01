@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Certifications', area: 'admin' }) %>
+<h1>Certifications</h1>
+<form method="post" action="<%= base %>/certifications" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Nom <input name="name" maxlength="120" required></label>
+  <label>Organisme <input name="issuer" maxlength="120"></label>
+  <label>Date d’obtention <input name="obtained" maxlength="20" placeholder="2026-11"></label>
+  <label>Lien de vérification (https://...) <input name="link" maxlength="300"></label>
+  <button class="btn">Ajouter la certification</button>
+</form>
+<ul class="list"><% certs.forEach(c => { %>
+<li><strong><%= c.name %></strong> <span class="muted"><%= c.issuer %> <%= c.obtained %></span>
+<form method="post" action="<%= base %>/certifications/<%= c.id %>/delete" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger">Supprimer</button></form></li>
+<% }) %></ul>
+<%- include('../partials/footer') %>

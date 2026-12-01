@@ -1,0 +1,5 @@
+<%- include('../partials/header', { title: 'Connexions', area: 'admin' }) %>
+<h1>Journal des connexions</h1>
+<table><tr><th>Date (UTC)</th><th>IP</th><th>Compte</th><th>Résultat</th></tr>
+<% rows.forEach(x => { %><tr><td><%= x.created_at %></td><td><%= x.ip %></td><td><%= x.username %></td><td><%= x.success ? "Réussi" : "Échec" %></td></tr><% }) %></table>
+<%- include('../partials/footer') %>

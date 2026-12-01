@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Projets', area: 'admin' }) %>
+<h1>Projets</h1>
+<p><a class="btn" href="<%= base %>/projects/new">Nouveau projet</a></p>
+<table>
+<tr><th>Titre</th><th>Statut</th><th>Date</th><th></th></tr>
+<% projects.forEach(p => { %>
+<tr><td><%= p.title %></td><td><%= p.published ? "Publié" : "Brouillon" %></td><td><%= String(p.created_at).slice(0,10) %></td>
+<td><a href="<%= base %>/projects/<%= p.id %>/edit">Modifier</a>
+<form method="post" action="<%= base %>/projects/<%= p.id %>/delete" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger">Supprimer</button></form></td></tr>
+<% }) %>
+</table>
+<%- include('../partials/footer') %>

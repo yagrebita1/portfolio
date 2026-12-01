@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Messages', area: 'admin' }) %>
+<h1>Messages</h1>
+<% if (unread > 0) { %>
+<form method="post" action="<%= base %>/messages/read-all"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-secondary btn-sm">Tout marquer comme lu (<%= unread %>)</button></form>
+<% } %>
+<% if (!messages.length) { %><p class="muted">Aucun message.</p><% } %>
+<ul class="list"><% messages.forEach(m => { %>
+<li class="<%= m.is_read ? "" : "unread" %>"><strong><%= m.name %></strong> <span class="muted"><%= m.email %> · <%= m.created_at %></span><br><%= m.body %><br>
+<% if (!m.is_read) { %><form method="post" action="<%= base %>/messages/<%= m.id %>/read" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Marquer comme lu</button></form><% } %>
+<form method="post" action="<%= base %>/messages/<%= m.id %>/delete" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger">Supprimer</button></form></li>
+<% }) %></ul>
+<%- include('../partials/footer') %>

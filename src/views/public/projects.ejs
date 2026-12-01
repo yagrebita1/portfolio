@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: 'Projets et labs', area: 'public', active: 'projects', desc: 'Labs documentés : pare-feu, VPN IPsec, WireGuard, ZTNA et SASE, avec recherche et filtres par thème.' }) %>
+<section class="wrap section section-first">
+  <p class="kicker mono">// labs</p>
+  <h1 class="h1-md">Projets et labs</h1>
+  <p class="intro">Chaque lab est monté en machine virtuelle, puis documenté : schéma, règles, journal et ce que j’ai corrigé.</p>
+
+  <form method="get" action="/projets" class="search" role="search">
+    <label class="search-field">
+      <span class="sr-only">Rechercher un projet</span>
+      <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input type="search" name="q" value="<%= q %>" maxlength="80" placeholder="Rechercher un projet">
+    </label>
+    <% if (cat !== 'Tous') { %><input type="hidden" name="cat" value="<%= cat %>"><% } %>
+    <button class="btn btn-secondary">Rechercher</button>
+  </form>
+
+  <div class="filters" role="group" aria-label="Filtrer par thème">
+    <% categories.forEach(function (c) { %>
+      <a class="chip-btn" href="<%= link({ cat: c }) %>" <%- c === cat ? 'aria-current="true"' : '' %>><%= c %></a>
+    <% }) %>
+  </div>
+
+  <p class="mono muted-sm results" role="status"><%= total %> projet<%= total > 1 ? 's' : '' %><%= cat !== 'Tous' ? ' · ' + cat : '' %><%= q ? ' · « ' + q + ' »' : '' %></p>
+
+  <% if (projects.length) { %>
+    <div class="grid-3"><% projects.forEach(function (p) { %><%- include('../partials/project-card', { p: p }) %><% }) %></div>
+  <% } else { %>
+    <div class="empty">
+      <p class="mono accent">Aucun projet trouvé</p>
+      <p>Essaie un autre mot-clé, ou reviens au filtre « Tous ».</p>
+      <a class="chip-btn" href="/projets">Réinitialiser la recherche</a>
+    </div>
+  <% } %>
+
+  <% if (pages > 1) { %>
+  <nav class="pagination" aria-label="Pagination">
+    <% if (page > 1) { %><a class="chip-btn" href="<%= link({ page: page - 1 }) %>" aria-label="Page précédente">←</a><% } else { %><span class="chip-btn is-disabled" aria-hidden="true">←</span><% } %>
+    <% for (var n = 1; n <= pages; n++) { %><a class="chip-btn" href="<%= link({ page: n }) %>" <%- n === page ? 'aria-current="page"' : '' %>><%= n %></a><% } %>
+    <% if (page < pages) { %><a class="chip-btn" href="<%= link({ page: page + 1 }) %>" aria-label="Page suivante">→</a><% } else { %><span class="chip-btn is-disabled" aria-hidden="true">→</span><% } %>
+  </nav>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

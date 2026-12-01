@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title: 'Code 2FA', area: 'admin' }) %>
+<h1>Vérification en deux étapes</h1>
+<p>Entre le code à 6 chiffres de ton application d’authentification.</p>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="<%= base %>/2fa" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus></label>
+  <button class="btn">Se connecter</button>
+</form>
+<%- include('../partials/footer') %>

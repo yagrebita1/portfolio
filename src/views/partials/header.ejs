@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · <%= site.name %></title>
+<meta name="description" content="<%= locals.desc || 'Portfolio d’un étudiant en sécurité informatique : labs pare-feu, VPN, ZTNA, SASE.' %>">
+<% if (area === 'admin') { %><meta name="robots" content="noindex, nofollow"><% } %>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="<%= site.name %>">
+<meta property="og:title" content="<%= title %> · <%= site.name %>">
+<meta property="og:description" content="<%= locals.desc || 'Portfolio : labs réseau, systèmes et sécurité.' %>">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <% if (area === 'admin') { %>
+      <a class="brand" href="<%= base %>"><span class="prompt">&gt;_ </span>Administration</a>
+      <div class="nav-links">
+      <% if (locals.admin) { %>
+        <a href="<%= base %>">Tableau de bord</a>
+        <a href="<%= base %>/projects">Projets</a>
+        <a href="<%= base %>/certifications">Certifications</a>
+        <a href="<%= base %>/messages" class="has-badge">Messages<% if (locals.unread > 0) { %><span class="badge" aria-hidden="true"><%= unread > 99 ? '99+' : unread %></span><span class="sr-only"> (<%= unread %> non lu<%= unread > 1 ? 's' : '' %>)</span><% } %></a>
+        <a href="<%= base %>/logins">Connexions</a>
+        <form method="post" action="<%= base %>/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Se déconnecter</button></form>
+      <% } %>
+      </div>
+    <% } else { %>
+      <a class="brand" href="/"><span class="prompt">&gt;_ </span><%= site.name %></a>
+      <div class="nav-links">
+        <a href="/projets" <%- locals.active === 'projects' ? 'aria-current="page"' : '' %>>Projets et labs</a>
+        <a href="/certifications" <%- locals.active === 'certs' ? 'aria-current="page"' : '' %>>Certifications</a>
+        <a href="/contact" <%- locals.active === 'contact' ? 'aria-current="page"' : '' %>>Contact</a>
+        <a class="btn btn-sm" href="/contact">Me contacter</a>
+      </div>
+    <% } %>
+  </nav>
+</header>
+<main<%- area === 'admin' ? ' class="admin-main"' : '' %>>

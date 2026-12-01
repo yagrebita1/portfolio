@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Projet', area: 'admin' }) %>
+<h1><%= p ? "Modifier le projet" : "Nouveau projet" %></h1>
+<form method="post" enctype="multipart/form-data" action="<%= base %><%= p ? "/projects/" + p.id + "/edit" : "/projects/new" %>" class="form" style="max-width:44rem">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Titre <input name="title" maxlength="120" required value="<%= p ? p.title : "" %>"></label>
+  <label>Résumé (300 caractères max) <input name="summary" maxlength="300" value="<%= p ? p.summary : "" %>"></label>
+  <label>Catégorie
+    <select name="category"><% categories.forEach(function (c) { %><option <%= p && p.category === c ? "selected" : "" %>><%= c %></option><% }) %></select>
+  </label>
+  <label>Étiquettes (séparées par des virgules, 6 max) <input name="tags" placeholder="IPsec, IKEv2, PKI" value="<%= p ? p.tags : "" %>"></label>
+  <label>Contenu
+    <textarea name="content" rows="18"><%= p ? p.content : "" %></textarea>
+    <span class="hint">Syntaxe : <code>## Titre</code> pour une section (alimente le sommaire), <code>- </code> pour une liste, <code>1. </code> pour des étapes, <code>**gras**</code>, <code>`code`</code>. Un bloc de configuration s'écrit entre deux lignes <code>```</code> (le texte après les premiers <code>```</code> devient le titre du bloc).</span>
+  </label>
+  <label>Ce que j’ai appris <textarea name="learned" rows="4"><%= p ? p.learned : "" %></textarea></label>
+  <label>Image de couverture (jpg, png ou webp, 2 Mo max ; sinon un schéma est généré) <input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  <label class="check"><input type="checkbox" name="published" value="1" <%= p && p.published ? "checked" : "" %>> Publié</label>
+  <button class="btn">Enregistrer le projet</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Contact', area: 'public', active: 'contact', desc: 'Contacter Yakawa Grégoire Bihina pour un stage ou un projet sécurité.' }) %>
+<section class="wrap section section-first">
+  <p class="kicker mono">// contact</p>
+  <h1 class="h1-md">Me contacter</h1>
+  <p class="intro">Un stage, une collaboration, une question sur un lab ? Écris-moi par e-mail ou avec le formulaire.</p>
+  <div class="contact-grid">
+    <div>
+    <% if (sent) { %>
+      <div class="banner banner-ok" role="status"><strong>Message envoyé.</strong> Merci, je te réponds dès que possible.</div>
+      <p><a class="btn btn-secondary" href="/">Retour à l’accueil</a></p>
+    <% } else { %>
+      <form method="post" action="/contact" class="form-card" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% if (Object.keys(errors).length) { %><div class="banner banner-err" role="alert">Le message n’a pas été envoyé : corrige les champs en rouge.</div><% } %>
+        <label class="field">Nom
+          <input name="name" maxlength="80" required placeholder="Votre nom" value="<%= values.name || '' %>" <%- errors.name ? 'aria-invalid="true"' : '' %>>
+          <% if (errors.name) { %><span class="field-err"><%= errors.name %></span><% } %>
+        </label>
+        <label class="field">E-mail
+          <input type="email" name="email" maxlength="120" required placeholder="vous@exemple.com" value="<%= values.email || '' %>" <%- errors.email ? 'aria-invalid="true"' : '' %>>
+          <% if (errors.email) { %><span class="field-err"><%= errors.email %></span><% } %>
+        </label>
+        <label class="field">Message
+          <textarea name="message" rows="6" maxlength="3000" required placeholder="Votre message" <%- errors.message ? 'aria-invalid="true"' : '' %>><%= values.message || '' %></textarea>
+          <% if (errors.message) { %><span class="field-err"><%= errors.message %></span><% } %>
+        </label>
+        <button class="btn">Envoyer le message</button>
+      </form>
+    <% } %>
+    </div>
+    <aside class="contact-side" aria-label="Coordonnées">
+      <p class="kicker mono">// écris-moi directement</p>
+      <p class="contact-mail"><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+      <p class="muted-sm">Je réponds en général sous quelques jours.</p>
+      <% if (site.linkedin || site.github) { %>
+      <div class="chips contact-links">
+        <% if (site.linkedin) { %><a class="chip-btn" href="<%= site.linkedin %>" rel="noopener noreferrer" target="_blank">LinkedIn</a><% } %>
+        <% if (site.github) { %><a class="chip-btn" href="<%= site.github %>" rel="noopener noreferrer" target="_blank">GitHub</a><% } %>
+      </div>
+      <% } %>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

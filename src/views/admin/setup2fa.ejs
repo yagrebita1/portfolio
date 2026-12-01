@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Activer le 2FA', area: 'admin' }) %>
+<h1>Activer la vérification en deux étapes</h1>
+<p>Scanne ce QR code avec Google Authenticator, Authy ou Microsoft Authenticator, puis entre le code affiché.</p>
+<img class="qr" src="<%= qr %>" alt="QR code 2FA">
+<p class="muted">Saisie manuelle : <code><%= secret %></code></p>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="<%= base %>/setup-2fa" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Code à 6 chiffres <input name="code" inputmode="numeric" maxlength="6" required></label>
+  <button class="btn">Activer et se connecter</button>
+</form>
+<%- include('../partials/footer') %>

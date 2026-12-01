@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: 'Certifications', area: 'public', active: 'certs', desc: 'Certifications réseau et sécurité obtenues et en cours.' }) %>
+<section class="wrap section section-first">
+  <p class="kicker mono">// badges</p>
+  <h1 class="h1-md">Certifications</h1>
+  <% if (!certs.length) { %>
+    <div class="empty"><p class="mono accent">Aucune certification ajoutée</p><p>Elles apparaîtront ici dès qu’elles seront renseignées.</p></div>
+  <% } else { %>
+    <div class="grid-3"><% certs.forEach(function (c) { %><%- include('../partials/cert-card', { c: c }) %><% }) %></div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>
