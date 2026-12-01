@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceTask — Gestionnaire de tâches intelligent par commande vocale · Yakawa Grégoire Bihina</title>
+<meta name="description" content="Application Android développée en Java permettant de créer, planifier et suivre ses tâches par la voix. Intègre la reconnaissance vocale native, l&#39;extraction automatique des dates et des notifications de rappel persistantes.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yakawa Grégoire Bihina">
+<meta property="og:title" content="VoiceTask — Gestionnaire de tâches intelligent par commande vocale · Yakawa Grégoire Bihina">
+<meta property="og:description" content="Application Android développée en Java permettant de créer, planifier et suivre ses tâches par la voix. Intègre la reconnaissance vocale native, l&#39;extraction automatique des dates et des notifications de rappel persistantes.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    
+      <a class="brand" href="/"><span class="prompt">&gt;_ </span>Yakawa Grégoire Bihina</a>
+      <div class="nav-links">
+        <a href="/projets" aria-current="page">Projets et labs</a>
+        <a href="/certifications" >Certifications</a>
+        <a href="/contact" >Contact</a>
+        <a class="btn btn-sm" href="/contact">Me contacter</a>
+      </div>
+    
+  </nav>
+</header>
+<main>
+<article class="wrap section section-first">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="/projets">Projets</a><span aria-hidden="true">&gt;</span><span aria-current="page">VoiceTask — Gestionnaire de tâches intelligent par commande vocale</span>
+  </nav>
+  <header class="article-head">
+    <p class="kicker mono">// étude de lab</p>
+    <h1 class="h1-md">VoiceTask — Gestionnaire de tâches intelligent par commande vocale</h1>
+    <div class="meta">
+      <time class="mono muted-sm" datetime="2026-12-01">décembre 2026</time>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="chips"><span class="chip">Réseau</span><span class="chip">Android</span><span class="chip">Java</span><span class="chip">SQLite</span><span class="chip">SpeechRecognizer</span><span class="chip">AlarmManager</span><span class="chip">Git</span></div>
+    </div>
+  </header>
+  <div class="cover panel">
+    <img src="/uploads/7f2bde732511a2c8b5a665506ad7e9ea.png" alt="Schéma du projet VoiceTask — Gestionnaire de tâches intelligent par commande vocale">
+  </div>
+  <div class="article-grid">
+    <div class="prose">
+      <p class="lead-sm">Application Android développée en Java permettant de créer, planifier et suivre ses tâches par la voix. Intègre la reconnaissance vocale native, l&#39;extraction automatique des dates et des notifications de rappel persistantes.</p>
+      <h2 id="presentation-du-projet">Présentation du projet</h2><p><strong>VoiceTask</strong> est une application mobile Android conçue en équipe pour simplifier la gestion quotidienne des tâches grâce à la reconnaissance vocale. L&#39;utilisateur dicte simplement une action en langage naturel (par exemple : *&quot;Appeler le client demain à 14h&quot;*) et l&#39;application crée automatiquement la tâche avec son échéance et son rappel.</p><h2 id="architecture-et-fonctionnalites-cles">Architecture et fonctionnalités clés</h2><p>L&#39;application repose sur une architecture modulaire structurée sous le package <code>com.voicetask.app</code> :</p><ul><li><strong>Interface utilisateur (<code>MainActivity</code>, <code>TaskAdapter</code>) :</strong> Écran principal avec déclenchement vocal rapide et affichage séparé des tâches du jour et des tâches à venir.</li><li><strong>Reconnaissance vocale (<code>SpeechManager</code>) :</strong> Capture et transcription en temps réel de la parole via l&#39;API Android <code>SpeechRecognizer</code>.</li><li><strong>Extraction intelligente (<code>TaskParser</code>, <code>DateParser</code>) :</strong> Analyse du texte transcrit pour isoler l&#39;intitulé de la tâche, la date et l&#39;heure d&#39;exécution.</li><li><strong>Persistance locale (<code>DatabaseHelper</code>, <code>Task</code>) :</strong> Stockage structuré des tâches et de leur statut dans une base de données locale <strong>SQLite</strong>.</li><li><strong>Notifications et rappels (<code>ReminderManager</code>, <code>ReminderReceiver</code>, <code>BootReceiver</code>, <code>NotificationHelper</code>) :</strong> Planification précise des alertes via <code>AlarmManager</code> et replanification automatique après le redémarrage du téléphone.</li></ul><h2 id="exemple-de-planification-des-rappels">Exemple de planification des rappels</h2><div class="code"><div class="code-bar"><span>java AlarmManager et persistance au redémarrage</span><button type="button" class="copy" data-copy>Copier</button></div><pre tabindex="0"><code>// Planification d&#39;une alarme exacte pour le rappel d&#39;une tâche
+AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+Intent intent = new Intent(context, ReminderReceiver.class);
+intent.putExtra(<span class="tk-string">&quot;task_id&quot;</span>, task.getId());
+PendingIntent pendingIntent = PendingIntent.getBroadcast(
+        context, task.getId(), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, task.getReminderTime(), pendingIntent);</code></pre></div>
+      
+      <aside class="learned" id="apprentissage">
+        <h2>Ce que j’ai appris</h2>
+        <p>Conception d&#39;une architecture Android modulaire en Java et gestion du cycle de vie des composants système (BroadcastReceiver, AlarmManager, canaux de notification).
+- Persistance des rappels après redémarrage de l&#39;appareil grâce à l&#39;écoute de l&#39;événement système BOOT_COMPLETED.
+- Gestion avancée d&#39;un dépôt Git multi-branches en équipe : standardisation des packages, résolution de conflits de fusion et intégration sur branche de test.</p>
+      </aside>
+      
+    </div>
+    
+    <aside class="toc" aria-label="Sommaire de l’article">
+      <p class="kicker mono">// sur cette page</p>
+      <nav><a href="#presentation-du-projet">Présentation du projet</a><a href="#architecture-et-fonctionnalites-cles">Architecture et fonctionnalités clés</a><a href="#exemple-de-planification-des-rappels">Exemple de planification des rappels</a></nav>
+    </aside>
+    
+  </div>
+  <div class="article-foot">
+    <a class="btn btn-secondary" href="/projets">← Retour aux projets</a>
+    
+  </div>
+</article>
+</main>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="prompt">&gt;_ </span>Yakawa Grégoire Bihina</a>
+      <p>Futur administrateur systèmes et réseaux · Étudiant à SUPPTIC, Yaoundé</p>
+      <p>Je monte des environnements réels en laboratoire (pare-feu, VPN, ZTNA) et je documente chaque étape pour qu’elle soit reproductible.</p>
+      <p class="pill"><span class="pulse" aria-hidden="true"></span>Disponible pour un stage ou un premier poste</p>
+    </div>
+
+    <nav aria-label="Pied de page">
+      <p class="footer-title">// navigation</p>
+      <ul class="footer-list">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/#a-propos">À propos</a></li>
+        <li><a href="/#competences">Compétences</a></li>
+        <li><a href="/projets">Projets et labs</a></li>
+        <li><a href="/certifications">Certifications</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="footer-title">// contact</p>
+      <ul class="footer-list">
+        <li><a href="mailto:yakawabihina@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>yakawabihina@gmail.com</a></li>
+        <li><span class="muted-sm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
+      </ul>
+      
+      <a class="btn btn-sm footer-cta" href="https://wa.me/237689392007?text=Bonjour%20Gr%C3%A9goire%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp</a>
+      
+    </div>
+
+    <div>
+      <p class="footer-title">// me retrouver</p>
+      <div class="social-list">
+        
+        <a class="social" href="https://wa.me/237689392007" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (nouvel onglet)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        
+        <a class="social" href="https://www.linkedin.com/search/results/people/?keywords=gregoire%20bihina" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+        
+        <a class="social" href="https://www.facebook.com/yagrebita" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+        
+        <a class="social" href="https://www.tiktok.com/@yagrebita" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>TikTok</span></a>
+        
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>© 2026 Yakawa Grégoire Bihina · Fait à Yaoundé</span>
+      <span>Site conçu et sécurisé par moi : 2FA, CSRF, journal des connexions</span>
+      <a href="#">↑ Haut de page</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
