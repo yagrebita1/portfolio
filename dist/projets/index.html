@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets et labs · Yakawa Grégoire Bihina</title>
+<meta name="description" content="Labs documentés : pare-feu, VPN IPsec, WireGuard, ZTNA et SASE, avec recherche et filtres par thème.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yakawa Grégoire Bihina">
+<meta property="og:title" content="Projets et labs · Yakawa Grégoire Bihina">
+<meta property="og:description" content="Labs documentés : pare-feu, VPN IPsec, WireGuard, ZTNA et SASE, avec recherche et filtres par thème.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    
+      <a class="brand" href="/"><span class="prompt">&gt;_ </span>Yakawa Grégoire Bihina</a>
+      <div class="nav-links">
+        <a href="/projets" aria-current="page">Projets et labs</a>
+        <a href="/certifications" >Certifications</a>
+        <a href="/contact" >Contact</a>
+        <a class="btn btn-sm" href="/contact">Me contacter</a>
+      </div>
+    
+  </nav>
+</header>
+<main>
+<section class="wrap section section-first">
+  <p class="kicker mono">// labs</p>
+  <h1 class="h1-md">Projets et labs</h1>
+  <p class="intro">Chaque lab est monté en machine virtuelle, puis documenté : schéma, règles, journal et ce que j’ai corrigé.</p>
+
+  <div class="search" role="search">
+    <label class="search-field">
+      <span class="sr-only">Rechercher un projet</span>
+      <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input type="search" id="q" maxlength="80" placeholder="Rechercher un projet" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrer par thème">
+    
+      <button type="button" class="chip-btn" data-cat="Tous" aria-pressed="true">Tous</button>
+    
+      <button type="button" class="chip-btn" data-cat="Pare-feu" aria-pressed="false">Pare-feu</button>
+    
+      <button type="button" class="chip-btn" data-cat="VPN" aria-pressed="false">VPN</button>
+    
+      <button type="button" class="chip-btn" data-cat="ZTNA" aria-pressed="false">ZTNA</button>
+    
+      <button type="button" class="chip-btn" data-cat="SASE" aria-pressed="false">SASE</button>
+    
+      <button type="button" class="chip-btn" data-cat="Réseau" aria-pressed="false">Réseau</button>
+    
+  </div>
+
+  <p class="mono muted-sm results" id="results" role="status">0 projet</p>
+
+  
+    <div class="empty"><p class="mono accent">Aucun projet publié</p><p>Les premiers labs arrivent bientôt.</p></div>
+  
+</section>
+</main>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="prompt">&gt;_ </span>Yakawa Grégoire Bihina</a>
+      <p>Futur administrateur systèmes et réseaux · Étudiant à SUPPTIC, Yaoundé</p>
+      <p>Je monte des environnements réels en laboratoire (pare-feu, VPN, ZTNA) et je documente chaque étape pour qu’elle soit reproductible.</p>
+      <p class="pill"><span class="pulse" aria-hidden="true"></span>Disponible pour un stage ou un premier poste</p>
+    </div>
+
+    <nav aria-label="Pied de page">
+      <p class="footer-title">// navigation</p>
+      <ul class="footer-list">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/#a-propos">À propos</a></li>
+        <li><a href="/#competences">Compétences</a></li>
+        <li><a href="/projets">Projets et labs</a></li>
+        <li><a href="/certifications">Certifications</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="footer-title">// contact</p>
+      <ul class="footer-list">
+        <li><a href="mailto:yakawabihina@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>yakawabihina@gmail.com</a></li>
+        <li><span class="muted-sm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
+      </ul>
+      
+      <a class="btn btn-sm footer-cta" href="https://wa.me/237689392007?text=Bonjour%20Gr%C3%A9goire%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp</a>
+      
+    </div>
+
+    <div>
+      <p class="footer-title">// me retrouver</p>
+      <div class="social-list">
+        
+        <a class="social" href="https://wa.me/237689392007" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (nouvel onglet)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        
+        <a class="social" href="https://www.linkedin.com/search/results/people/?keywords=gregoire%20bihina" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+        
+        <a class="social" href="https://www.facebook.com/yagrebita" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+        
+        <a class="social" href="https://www.tiktok.com/@yagrebita" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>TikTok</span></a>
+        
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>© 2026 Yakawa Grégoire Bihina · Fait à Yaoundé</span>
+      <span>Site conçu et sécurisé par moi : 2FA, CSRF, journal des connexions</span>
+      <a href="#">↑ Haut de page</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
