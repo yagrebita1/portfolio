@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/digital.css">
 <script src="/static/js/app.js" defer></script>
 </head>
 <body>
@@ -35,9 +36,12 @@
     <% } else { %>
       <a class="brand" href="/"><span class="prompt">&gt;_ </span><%= site.name %></a>
       <div class="nav-links">
-        <a href="/projets" <%- locals.active === 'projects' ? 'aria-current="page"' : '' %>>Projets et labs</a>
-        <a href="/certifications" <%- locals.active === 'certs' ? 'aria-current="page"' : '' %>>Certifications</a>
-        <a href="/contact" <%- locals.active === 'contact' ? 'aria-current="page"' : '' %>>Contact</a>
+        <a href="/professionnel" <%- locals.active === 'home' ? 'aria-current="page"' : '' %>>Professionnel</a>
+        <a href="/digital" <%- locals.active === 'digital' ? 'aria-current="page"' : '' %>>Yagrebita Digital</a>
+        <% if (locals.active !== 'gateway' && locals.active !== 'digital') { %>
+          <a href="/projets" <%- locals.active === 'projects' ? 'aria-current="page"' : '' %>>Projets</a>
+          <a href="/certifications" <%- locals.active === 'certs' ? 'aria-current="page"' : '' %>>Certifications</a>
+        <% } %>
         <a class="btn btn-sm" href="/contact">Me contacter</a>
       </div>
     <% } %>
