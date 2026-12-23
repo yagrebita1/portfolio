@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'Yagrebita Digital', area: 'public', active: 'digital', desc: 'Montage vidéo, création de contenu, accompagnement TikTok et formations au Cameroun.' }) %>
+<section class="wrap digital-page">
+  <div class="digital-hero">
+    <div class="digital-hero-copy">
+      <p class="digital-eyebrow">YAGREBITA DIGITAL</p>
+      <h1>Votre passion.<br><em>Vos contenus.</em><br>Votre audience.</h1>
+      <p>Un studio pour les créateurs, les entrepreneurs et les marques qui souhaitent produire des contenus originaux, professionnels et réguliers.</p>
+      <div class="digital-actions"><a class="digital-btn" href="#services">Explorer les services</a><a class="digital-btn digital-outline" href="/contact">Parler de mon projet</a></div>
+    </div>
+    <div class="digital-proof">
+      <span>Notre expérience, en chiffres</span>
+      <strong>143 k+</strong><p>abonnés TikTok</p>
+      <div class="digital-proof-small"><strong>6 k+</strong><span>abonnés Facebook</span></div>
+      <small>Source : statistiques du compte au 22 décembre 2026. Chiffres indicatifs, non actualisés en direct.</small>
+      <div class="digital-actions"><a href="https://www.tiktok.com/@yagrebita" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.facebook.com/yagrebita" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+    </div>
+  </div>
+  <section class="digital-section" id="services">
+    <div class="digital-heading"><div><p class="digital-eyebrow">SERVICES</p><h2>Construisons votre présence digitale.</h2></div><p>Chaque prestation est adaptée à vos objectifs et à votre budget. Demandez votre devis gratuitement.</p></div>
+    <div class="digital-card-grid">
+      <% services.forEach(function(item){ %>
+        <article class="digital-card"><span class="digital-category"><%= item.category %></span><h3><%= item.name %></h3><p><%= item.description %></p><a class="digital-card-link" href="/contact?service=<%= item.id %>">Demander un devis</a></article>
+      <% }); %>
+    </div>
+  </section>
+  <section class="digital-section" id="ebooks">
+    <div class="digital-heading"><div><p class="digital-eyebrow">RESSOURCES</p><h2>Des guides pour progresser.</h2></div><p>Nos premiers e-books sont en préparation. Inscrivez votre intérêt pour être informé de leur disponibilité.</p></div>
+    <div class="digital-book-grid">
+      <% ebooks.forEach(function(item, i){ %>
+        <article class="digital-book"><div class="book-cover book-tone-<%= i %>"><span>YAGREBITA / GUIDES</span><strong><%= item.name %></strong><span><%= item.label %></span></div><div class="book-info"><p><%= item.description %></p><span class="book-status">En préparation</span><a class="digital-card-link" href="/contact?service=<%= item.id %>">Être informé</a></div></article>
+      <% }); %>
+    </div>
+  </section>
+  <section class="digital-section digital-trust"><div><h2>Un projet ? Parlons-en.</h2><p>Décrivez votre besoin, votre objectif et votre délai. Nous définirons ensemble la prestation.</p></div><a class="digital-btn" href="/contact">Nous contacter</a></section>
+</section>
+<%- include('../partials/footer') %>
