@@ -20,3 +20,9 @@ npm install
 node scripts/setup.js
 node src/app.js
 Node.js 22 ou plus est requis.
+
+## Portail à deux univers (proposition)
+- `/` : choix du parcours.
+- `/professionnel` : page historique du portfolio, projets et certifications conservés.
+- `/digital` : catalogue Yagrebita, guides en préparation et demandes de devis via le contact existant.
+- Les guides ne sont pas encore en vente. Aucun paiement ni téléchargement payant n’est activé. Les chiffres d’audience sont datés et non connectés à un flux live.
