@@ -17,7 +17,14 @@ const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.CONTACT_EMAIL || '')
 const site = { name: 'Yakawa Grégoire Bihina', email, linkedin: url(process.env.LINKEDIN_URL), github: url(process.env.GITHUB_URL) };
 const base = { site, content, ...R.helpers };
 
-const write = (rel, html) => { const f = path.join(out, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+const prefix = (process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
+const rewrite = html => prefix ? html.replace(/\b(href|src|action)=(["'])(\/(?!\/)[^"']*)\2/g, (all, attr, quote, target) => {
+  const m = target.match(/^([^?#]*)(.*)$/);
+  const route = m[1], suffix = m[2];
+  const trailing = /^\/(professionnel|digital|projets|certifications|contact)(\/[^.]*)?$/.test(route) && !route.endsWith('/') ? '/' : '';
+  return attr + '=' + quote + prefix + route + trailing + suffix + quote;
+}) : html;
+const write = (rel, html) => { const f = path.join(out, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, rewrite(html)); };
 const render = (view, data) => ejs.renderFile(path.join(views, view + '.ejs'), { ...base, ...data });
 
 (async () => {
