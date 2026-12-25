@@ -7,6 +7,7 @@ const ejs = require('ejs');
 const db = require('../src/db');
 const R = require('../src/lib/render');
 const content = require('../src/content');
+const digital = require('../src/digital-content');
 
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'dist');
@@ -35,7 +36,9 @@ const render = (view, data) => ejs.renderFile(path.join(views, view + '.ejs'), {
     if (/^[a-f0-9]{32}\.(jpg|png|webp)$/.test(p.image || '') && fs.existsSync(src)) fs.copyFileSync(src, path.join(out, 'uploads', p.image));
   }
 
-  write('index.html', await render('public/index', { projects: projects.slice(0, 3), certs, hasCv, stats: { projects: projects.length, certs: certs.length } }));
+  write('index.html', await render('public/gateway', {}));
+  write('digital/index.html', await render('public/digital', { services: digital.services, ebooks: digital.ebooks, staticSite: true }));
+  write('professionnel/index.html', await render('public/index', { projects: projects.slice(0, 3), certs, hasCv, stats: { projects: projects.length, certs: certs.length } }));
   write('projets/index.html', await render('public/projects-static', { projects, categories: R.CATEGORIES }));
   for (let i = 0; i < projects.length; i++) {
     const p = projects[i];
