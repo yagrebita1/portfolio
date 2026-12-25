@@ -20,7 +20,7 @@
     <div class="digital-heading"><div><p class="digital-eyebrow">SERVICES</p><h2>Construisons votre présence digitale.</h2></div><p>Chaque prestation est adaptée à vos objectifs et à votre budget. Demandez votre devis gratuitement.</p></div>
     <div class="digital-card-grid">
       <% services.forEach(function(item){ %>
-        <article class="digital-card"><div class="service-art art-<%= item.id %>"><%- art[item.id] || art.contenu %></div><span class="digital-category"><%= item.category %></span><h3><%= item.name %></h3><p><%= item.description %></p><a class="digital-card-link" href="/contact?service=<%= item.id %>">Demander un devis</a></article>
+        <article class="digital-card"><div class="service-art art-<%= item.id %>"><%- art[item.id] || art.contenu %></div><span class="digital-category"><%= item.category %></span><h3><%= item.name %></h3><p><%= item.description %></p><a class="digital-card-link" href="<%= locals.staticSite ? ('mailto:' + site.email + '?subject=' + encodeURIComponent(item.name)) : ('/contact?service=' + item.id) %>">Demander un devis</a></article>
       <% }); %>
     </div>
   </section>
@@ -28,7 +28,7 @@
     <div class="digital-heading"><div><p class="digital-eyebrow">RESSOURCES</p><h2>Des guides pour progresser.</h2></div><p>Nos premiers e-books sont en préparation. Inscrivez votre intérêt pour être informé de leur disponibilité.</p></div>
     <div class="digital-book-grid">
       <% ebooks.forEach(function(item, i){ %>
-        <article class="digital-book"><div class="book-cover book-tone-<%= i %>"><span>YAGREBITA / GUIDES</span><strong><%= item.name %></strong><div class="book-art"><%- art[bookArt[item.id]] || art.contenu %></div><span><%= item.label %></span></div><div class="book-info"><p><%= item.description %></p><span class="book-status">En préparation</span><a class="digital-card-link" href="/contact?service=<%= item.id %>">Être informé</a></div></article>
+        <article class="digital-book"><div class="book-cover book-tone-<%= i %>"><span>YAGREBITA / GUIDES</span><strong><%= item.name %></strong><div class="book-art"><%- art[bookArt[item.id]] || art.contenu %></div><span><%= item.label %></span></div><div class="book-info"><p><%= item.description %></p><span class="book-status">En préparation</span><a class="digital-card-link" href="<%= locals.staticSite ? ('mailto:' + site.email + '?subject=' + encodeURIComponent(item.name)) : ('/contact?service=' + item.id) %>">Être informé</a></div></article>
       <% }); %>
     </div>
   </section>
