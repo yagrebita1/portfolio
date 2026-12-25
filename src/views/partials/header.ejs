@@ -19,8 +19,8 @@
 <script src="/static/js/app.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <nav class="wrap nav" aria-label="Navigation principale">
+<header class="site-header<%= area !== 'admin' ? (locals.active === 'digital' ? ' world-header world-digital' : ' world-header') : '' %>">
+  <nav class="wrap nav<%= area !== 'admin' ? ' world-nav' : '' %>" aria-label="Navigation principale">
     <% if (area === 'admin') { %>
       <a class="brand" href="<%= base %>"><span class="prompt">&gt;_ </span>Administration</a>
       <div class="nav-links">
@@ -34,15 +34,23 @@
       <% } %>
       </div>
     <% } else { %>
-      <a class="brand" href="/"><span class="prompt">&gt;_ </span><%= site.name %></a>
-      <div class="nav-links">
-        <a href="/professionnel" <%- locals.active === 'home' ? 'aria-current="page"' : '' %>>Professionnel</a>
-        <a href="/digital" <%- locals.active === 'digital' ? 'aria-current="page"' : '' %>>Yagrebita Digital</a>
-        <% if (locals.active !== 'gateway' && locals.active !== 'digital') { %>
-          <a href="/projets" <%- locals.active === 'projects' ? 'aria-current="page"' : '' %>>Projets</a>
-          <a href="/certifications" <%- locals.active === 'certs' ? 'aria-current="page"' : '' %>>Certifications</a>
-        <% } %>
-        <a class="btn btn-sm" href="/contact">Me contacter</a>
+      <% const digital = locals.active === 'digital'; const gateway = locals.active === 'gateway'; %>
+      <a class="brand world-brand" href="<%= digital ? '/digital' : gateway ? '/' : '/professionnel' %>"><span class="world-mark" aria-hidden="true"><%= digital ? 'Y' : '>_' %></span><span><%= digital ? 'Yagrebita' : site.name %><small><%= digital ? 'Digital studio' : gateway ? 'Deux univers' : 'Portfolio professionnel' %></small></span></a>
+      <button class="world-toggle" type="button" aria-controls="world-menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="world-menu" id="world-menu">
+        <div class="world-links">
+          <% if (digital) { %>
+            <a href="/digital" aria-current="page">Accueil</a><a href="/digital#services">Services</a><a href="/digital#ebooks">E-books</a>
+          <% } else if (gateway) { %>
+            <a href="/professionnel">Professionnel</a><a href="/digital">Digital</a>
+          <% } else { %>
+            <a href="/professionnel" <%- locals.active === 'home' ? 'aria-current="page"' : '' %>>Accueil</a>
+            <a href="/projets" <%- locals.active === 'projects' ? 'aria-current="page"' : '' %>>Projets</a>
+            <a href="/certifications" <%- locals.active === 'certs' ? 'aria-current="page"' : '' %>>Certifications</a>
+          <% } %>
+        </div>
+        <% if (!gateway) { %><a class="world-switch" href="<%= digital ? '/professionnel' : '/digital' %>"><span aria-hidden="true">⇄</span> <%= digital ? 'Professionnel' : 'Digital' %></a><% } %>
+        <a class="btn world-cta" href="/contact"><%= digital ? 'Collaborer' : 'Me contacter' %></a>
       </div>
     <% } %>
   </nav>
