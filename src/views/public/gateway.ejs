@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Bienvenue', area: 'public', active: 'gateway', desc: 'Yakawa Grégoire Bihina : parcours informatique et studio de création de contenu Yagrebita Digital.' }) %>
+<section class="wrap portal">
+  <div class="portal-intro">
+    <p class="portal-name"><%= site.name %> <span>· Yaoundé, Cameroun</span></p>
+    <h1>Deux univers.<br>Une même <em>passion.</em></h1>
+    <p>Explorez mon parcours en informatique ou découvrez mes services de création de contenu.</p>
+  </div>
+  <div class="portal-grid">
+    <a class="portal-door portal-tech" href="/professionnel">
+      <div class="portal-door-top"><span class="portal-symbol" aria-hidden="true">&gt;_</span><span>Portfolio</span></div>
+      <div class="portal-door-body">
+        <h2>Parcours<br>professionnel</h2>
+        <p>Systèmes, réseaux et sécurité informatique. Découvrez mes projets, mes compétences et mes certifications.</p>
+        <span class="portal-action">Explorer le parcours</span>
+      </div>
+    </a>
+    <a class="portal-door portal-media" href="/digital">
+      <div class="portal-door-top"><span class="portal-symbol" aria-hidden="true">Y.</span><span>Studio digital</span></div>
+      <div class="portal-door-body">
+        <h2>Yagrebita<br>Digital</h2>
+        <p>Création de contenu, montage vidéo, stratégies réseaux sociaux et guides pratiques pour les créateurs.</p>
+        <span class="portal-action">Découvrir les services</span>
+      </div>
+    </a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

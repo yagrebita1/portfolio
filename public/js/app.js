@@ -51,3 +51,21 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     apply();
   }));
 })();
+
+/* Navigation mobile et état des ancres. */
+document.querySelectorAll('.world-nav').forEach(nav => {
+ const toggle=nav.querySelector('.world-toggle'), menu=nav.querySelector('.world-menu');
+ if(!toggle || !menu) return;
+ const mobile=matchMedia('(max-width:1050px)');
+ const setOpen=open=>{menu.hidden=mobile.matches&&!open;toggle.setAttribute('aria-expanded',String(mobile.matches&&open));toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');};
+ nav.dataset.enhanced='true'; setOpen(false);
+ toggle.addEventListener('click',()=>setOpen(menu.hidden));
+ mobile.addEventListener('change',()=>setOpen(false));
+ nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&!menu.hidden){setOpen(false);toggle.focus();}});
+ menu.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setOpen(false);});
+ document.addEventListener('click',e=>{if(!nav.contains(e.target)&&mobile.matches)setOpen(false);});
+ if(nav.closest('.world-digital')){
+ const sync=()=>{nav.querySelectorAll('.world-links a').forEach(a=>{const active=a.hash===location.hash && a.pathname===location.pathname;if(active)a.setAttribute('aria-current',a.hash?'location':'page');else a.removeAttribute('aria-current');});};
+ window.addEventListener('hashchange',sync);sync();
+ }
+});

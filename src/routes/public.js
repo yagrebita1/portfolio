@@ -4,6 +4,7 @@ const r = require('express').Router();
 const rateLimit = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
 const db = require('../db');
+const digital = require('../digital-content');
 const csrf = require('../csrf');
 const { CATEGORIES, renderContent } = require('../lib/render');
 
@@ -11,7 +12,9 @@ const PER_PAGE = 6;
 const contactLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
 const CV = path.join(__dirname, '..', '..', 'public', 'cv.pdf');
 
-r.get('/', (req, res) => {
+r.get('/', (req, res) => res.render('public/gateway'));
+r.get('/digital', (req, res) => res.render('public/digital', { services: digital.services, ebooks: digital.ebooks }));
+r.get('/professionnel', (req, res) => {
   const certs = db.prepare('SELECT * FROM certifications ORDER BY obtained DESC').all();
   res.render('public/index', {
     projects: db.prepare('SELECT * FROM projects WHERE published=1 ORDER BY created_at DESC, id DESC LIMIT 3').all(),
@@ -60,7 +63,7 @@ r.get('/certifications', (req, res) => {
 });
 
 const view = (req, extra = {}) => ({ csrf: csrf.token(req), errors: {}, values: {}, sent: false, ...extra });
-r.get('/contact', (req, res) => res.render('public/contact', view(req)));
+r.get('/contact', (req, res) => res.render('public/contact', view(req, { values: { message: digital.requestText(req.query.service) } })));
 r.post('/contact', contactLimit, csrf.check,
   body('name').trim().isLength({ min: 1, max: 80 }).withMessage('Indique ton nom (80 caractères max).'),
   body('email').trim().isEmail().isLength({ max: 120 }).withMessage('Adresse e-mail invalide.'),
