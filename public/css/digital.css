@@ -114,3 +114,10 @@ body:has(.digital-page) { --background:#080808; --card:#151515; --border:#383838
 .book-art svg { display:block;width:100%;height:auto; }
 .book-cover strong { font-size:clamp(1.05rem,2vw,1.65rem); }
 @media(prefers-reduced-motion:reduce){.service-art svg{transition:none}.digital-card:hover .service-art svg{transform:none}}
+
+/* Retour vers le portail des deux univers, toujours visible. */
+.world-home { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; flex-shrink:0; color:var(--foreground); border:1px solid var(--border); border-radius:.5rem; padding:.6rem .75rem; text-decoration:none; font-size:.8rem; white-space:nowrap; }
+.world-home svg { width:1.1rem; height:1.1rem; }
+.world-home:hover { color:var(--nav-accent); border-color:var(--nav-accent); }
+@media(max-width:1050px){.world-home{margin-left:auto}.world-nav[data-enhanced] .world-toggle{margin-left:0}}
+@media(max-width:600px){.world-nav{gap:.5rem}.world-brand{min-width:0;flex:1;white-space:normal;line-height:1.2}.world-brand small{margin-top:.2rem}.world-mark{flex-shrink:0}.world-home{padding:.6rem}.world-home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
